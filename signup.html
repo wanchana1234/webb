@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>สมัครสมาชิก | ThaiExplorer</title>
+  <style>
+    :root{--bg:#0b0f14;--card:#121923;--soft:#1c2430;--muted:#9bb0c2;--text:#e9f1f7;--brand:#6aa8ff;--brand2:#7ef0d4}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,Segoe UI,Prompt,Tahoma,sans-serif;line-height:1.7;color:var(--text);background:var(--bg)}
+    .container{width:min(760px,92%);margin:auto}
+    header{position:sticky;top:0;background:rgba(11,15,20,.6);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07)}
+    .head{display:flex;gap:12px;align-items:center;padding:14px 0}
+    .logo{margin:0;font-size:20px} nav{margin-left:auto;display:flex;gap:10px}
+    nav a{color:var(--text);text-decoration:none;padding:8px 12px;border-radius:10px}
+    nav a:hover{background:rgba(255,255,255,.06)}
+    main{padding:26px 0}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:18px}
+    .row{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+    input{width:100%;padding:12px;border-radius:12px;background:var(--soft);color:var(--text);border:1px solid rgba(255,255,255,.08);outline:none}
+    input:focus{border-color:var(--brand)}
+    .btn{display:inline-block;padding:10px 14px;border-radius:12px;text-decoration:none;border:1px solid rgba(255,255,255,.12);color:var(--text)}
+    .btn.primary{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#05121d;border:none}
+    .muted{color:var(--muted)} .err{color:#ff9a9a;min-height:1.1em} .ok{margin-top:10px;background:#18371f;color:#bbf7d0;border:1px solid #1c6933;padding:10px;border-radius:12px}
+    footer{border-top:1px solid rgba(255,255,255,.08);margin-top:26px}
+    .foot{display:flex;gap:12px;align-items:center;padding:18px 0}
+    .foot nav{margin-left:auto}
+  </style>
+</head>
+<body>
+  <!-- ส่วนหัว -->
+  <header>
+    <div class="container head">
+      <h1 class="logo">ThaiExplorer</h1>
+      <nav>
+        <a href="index.html">หน้าแรก</a>
+        <a href="index.html#dashboard">แดชบอร์ด</a>
+        <a class="btn primary" href="signup.html">สมัครสมาชิก</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ส่วนเนื้อหา -->
+  <main class="container">
+    <h2>ฟอร์มสมัครสมาชิก</h2>
+    <p class="muted">ตัวอย่างฝั่งไคลเอนต์ — กดสมัครเพื่อบันทึกผู้ใช้ใน localStorage (ทดลอง)</p>
+    <form id="f" class="card" novalidate>
+      <div class="row">
+        <label for="name">ชื่อ-นามสกุล</label>
+        <input id="name" required placeholder="เช่น วรรณชนก ใจดี" />
+        <small class="err" data-err="name"></small>
+      </div>
+      <div class="row">
+        <label for="email">อีเมล</label>
+        <input id="email" type="email" required placeholder="name@example.com" />
+        <small class="err" data-err="email"></small>
+      </div>
+      <div class="row">
+        <label for="pw">รหัสผ่าน</label>
+        <input id="pw" type="password" minlength="6" required placeholder="อย่างน้อย 6 ตัวอักษร" />
+        <small class="err" data-err="pw"></small>
+      </div>
+      <div class="row">
+        <label for="cf">ยืนยันรหัสผ่าน</label>
+        <input id="cf" type="password" minlength="6" required placeholder="พิมพ์รหัสผ่านอีกครั้ง" />
+        <small class="err" data-err="cf"></small>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn primary" type="submit">สมัครสมาชิก</button>
+        <a class="btn" href="index.html">กลับหน้าแรก</a>
+      </div>
+      <div id="ok" class="ok" hidden>✅ สมัครสมาชิกสำเร็จ! (ข้อมูลทดลองถูกบันทึกในเบราว์เซอร์เครื่องนี้)</div>
+    </form>
+  </main>
+
+  <!-- ส่วนท้าย -->
+  <footer>
+    <div class="container foot">
+      <p style="margin:0">© <span id="year"></span> ThaiExplorer</p>
+      <nav>
+        <a href="index.html">หน้าแรก</a>
+        <a href="index.html#dashboard">แดชบอร์ด</a>
+        <a href="signup.html">สมัครสมาชิก</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const K={USERS:'te_users'};
+      const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};
+      const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+      (document.getElementById('year')||{}).textContent=new Date().getFullYear();
+
+      const f=document.getElementById('f');
+      f.addEventListener('submit',e=>{
+        e.preventDefault();
+        const name=document.getElementById('name').value.trim();
+        const email=document.getElementById('email').value.trim();
+        const pw=document.getElementById('pw').value;
+        const cf=document.getElementById('cf').value;
+        const setErr=(k,m)=>{const el=document.querySelector(`[data-err="${k}"]`); if(el) el.textContent=m||''};
+        setErr('name','');setErr('email','');setErr('pw','');setErr('cf','');
+        let ok=true;
+        if(!name){setErr('name','กรุณากรอกชื่อ-นามสกุล');ok=false}
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setErr('email','อีเมลไม่ถูกต้อง');ok=false}
+        if(pw.length<6){setErr('pw','อย่างน้อย 6 ตัวอักษร');ok=false}
+        if(pw!==cf){setErr('cf','รหัสผ่านไม่ตรงกัน');ok=false}
+        if(!ok) return;
+
+        const users=load(K.USERS,[]);
+        if(users.some(u=>u.email.toLowerCase()===email.toLowerCase())){setErr('email','อีเมลนี้มีผู้ใช้งานแล้ว');return}
+        users.push({name,email,createdAt:new Date().toISOString()}); save(K.USERS,users);
+        document.getElementById('ok').hidden=false; f.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

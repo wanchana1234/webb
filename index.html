@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ThaiExplorer | โครงสร้าง 3 ส่วน + แดชบอร์ด</title>
+  <style>
+    :root{--bg:#0b0f14;--card:#121923;--soft:#1c2430;--muted:#9bb0c2;--text:#e9f1f7;--brand:#6aa8ff;--brand2:#7ef0d4}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,Segoe UI,Prompt,Tahoma,sans-serif;line-height:1.7;color:var(--text);background:var(--bg)}
+    .container{width:min(1100px,92%);margin:auto}
+    header{position:sticky;top:0;background:rgba(11,15,20,.6);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07)}
+    .head{display:flex;gap:12px;align-items:center;padding:14px 0}
+    .logo{margin:0;font-size:20px} nav{margin-left:auto;display:flex;gap:10px}
+    nav a{color:var(--text);text-decoration:none;padding:8px 12px;border-radius:10px}
+    nav a:hover{background:rgba(255,255,255,.06)}
+    .btn{display:inline-block;padding:10px 14px;border-radius:12px;text-decoration:none;border:1px solid rgba(255,255,255,.12);color:var(--text)}
+    .btn.primary{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#05121d;border:none}
+    main{padding:28px 0}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:18px}
+    .muted{color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+    .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .stat{background:var(--soft);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:14px}
+    .stat .v{font-size:28px;font-weight:700;margin-top:6px}
+    canvas{width:100%;max-width:900px;height:300px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.06)}
+    footer{border-top:1px solid rgba(255,255,255,.08);margin-top:28px}
+    .foot{display:flex;gap:12px;align-items:center;padding:18px 0}
+    .foot nav{margin-left:auto}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.statgrid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <!-- ส่วนหัว -->
+  <header>
+    <div class="container head">
+      <h1 class="logo">ThaiExplorer</h1>
+      <nav>
+        <a href="index.html">หน้าแรก</a>
+        <a href="#dashboard">แดชบอร์ด</a>
+        <a class="btn primary" href="signup.html">สมัครสมาชิก</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ส่วนเนื้อหา -->
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h2>เกี่ยวกับ… แหล่งท่องเที่ยวในประเทศไทย</h2>
+        <p>
+          เว็บไซต์ตัวอย่างเพื่อสาธิตโครงสร้าง <b>ส่วนหัว</b>, <b>ส่วนเนื้อหา</b>, และ <b>ส่วนท้าย</b>
+          พร้อมแดชบอร์ดสถิติผู้เข้าชมแบบไม่ใช้ไลบรารีภายนอก
+          คุณสามารถเปลี่ยนหัวข้อ “เกี่ยวกับ…” เป็นสิ่งที่สนใจ เช่น อุทยานแห่งชาติ จังหวัดท่องเที่ยว หรืออาหารพื้นถิ่น
+        </p>
+        <div style="display:flex;gap:10px;margin-top:10px">
+          <a class="btn primary" href="signup.html">สมัครสมาชิก</a>
+          <a class="btn" href="#dashboard">ดูแดชบอร์ด</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">จุดเด่น</h3>
+        <ul>
+          <li>หน้าเว็บแบ่ง 3 ส่วนชัดเจน</li>
+          <li>แดชบอร์ดผู้เข้าชม (เก็บข้อมูลในเบราว์เซอร์ของคุณ)</li>
+          <li>ปุ่ม “สมัครสมาชิก” อยู่หน้าแรก แต่ฟอร์มอยู่หน้าอื่น</li>
+        </ul>
+        <p class="muted">*ไฟล์เดียว ไม่พึ่ง CSS/JS ภายนอก</p>
+      </div>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <h3 style="margin-top:0">ภาคเหนือ</h3>
+        <p>เชียงใหม่–เชียงราย วัด งดงาม ภูเขา หุบเขา อากาศเย็น เทศกาลยี่เป็ง ฯลฯ</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">ภาคใต้</h3>
+        <p>ภูเก็ต–กระบี่ ทะเลใส ดำน้ำ เกาะแก่งมากมาย และอาหารทะเลสดอร่อย</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">ภาคกลาง/อีสาน</h3>
+        <p>กรุงเทพฯ เมืองเก่าอยุธยา วัฒนธรรมอีสาน เทศกาลบุญบั้งไฟ อาหารถิ่นรสจัด</p>
+      </div>
+    </section>
+
+    <!-- แดชบอร์ด -->
+    <section id="dashboard" style="margin-top:26px">
+      <h2>แดชบอร์ดสถิติผู้เข้าชมเว็บไซต์</h2>
+      <div class="statgrid">
+        <div class="stat">
+          <div class="muted">จำนวนเข้าชมทั้งหมด</div>
+          <div class="v" id="totalVisits">—</div>
+        </div>
+        <div class="stat">
+          <div class="muted">เข้าชมวันนี้</div>
+          <div class="v" id="todayVisits">—</div>
+        </div>
+        <div class="stat">
+          <div class="muted">ผู้ใช้งานที่ลงทะเบียน (จำลอง)</div>
+          <div class="v" id="registeredUsers">—</div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3 style="margin-top:0">สถิติ 7 วันย้อนหลัง</h3>
+        <canvas id="visitsChart" width="900" height="300" aria-label="Visits chart"></canvas>
+        <p class="muted">*ข้อมูลเก็บใน <code>localStorage</code> ของเบราว์เซอร์เครื่องนี้</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ส่วนท้าย -->
+  <footer>
+    <div class="container foot">
+      <p style="margin:0">© <span id="year"></span> ThaiExplorer — ตัวอย่างเพื่อการศึกษา</p>
+      <nav>
+        <a href="index.html">หน้าแรก</a>
+        <a href="#dashboard">แดชบอร์ด</a>
+        <a href="signup.html">สมัครสมาชิก</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const K={TOTAL:'te_total_visits',TODAY:'te_today_visits',DAY:'te_day',SER:'te_series',USERS:'te_users'};
+      const today=()=>new Date().toISOString().slice(0,10);
+      const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};
+      const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+
+      let dNow=today(), dPrev=load(K.DAY,dNow), total=load(K.TOTAL,0), todayV=load(K.TODAY,0), series=load(K.SER,[]);
+      if(dPrev!==dNow){ series.push({d:dPrev,v:todayV}); series=series.slice(-7); todayV=0; }
+      total+=1; todayV+=1; save(K.DAY,dNow); save(K.TOTAL,total); save(K.TODAY,todayV); save(K.SER,series);
+
+      const users=load(K.USERS,[]);
+      (document.getElementById('year')||{}).textContent=new Date().getFullYear();
+      const set=(id,val)=>{const el=document.getElementById(id); if(el) el.textContent=(val??'—').toLocaleString?.()||val||'—';}
+      set('totalVisits',total); set('todayVisits',todayV); set('registeredUsers',users.length);
+
+      const c=document.getElementById('visitsChart'); if(!c) return; const ctx=c.getContext('2d');
+      const data=[...series.slice(-6),{d:dNow,v:todayV}]; const labels=data.map(x=>x.d.slice(5)); const vals=data.map(x=>x.v);
+      const W=c.width,H=c.height,p=40, mx=Math.max(5,...vals), barW=(W-p*2)/(vals.length*1.5), gap=barW/2;
+      ctx.clearRect(0,0,W,H); ctx.strokeStyle='rgba(255,255,255,0.2)'; ctx.beginPath(); ctx.moveTo(p,H-p); ctx.lineTo(W-p,H-p); ctx.moveTo(p,p); ctx.lineTo(p,H-p); ctx.stroke();
+      ctx.fillStyle='#6aa8ff';
+      vals.forEach((v,i)=>{const x=p+i*(barW+gap)+gap, h=(v/mx)*(H-p*2); ctx.fillRect(x,H-p-h,barW,h)});
+      ctx.fillStyle='rgba(233,241,247,0.9)'; ctx.font='12px system-ui,Segoe UI,sans-serif'; ctx.textAlign='center';
+      labels.forEach((t,i)=>{const x=p+i*(barW+gap)+gap+barW/2; ctx.fillText(t,x,H-p+16)});
+      ctx.textAlign='left'; ctx.fillText('จำนวนเข้าชม/วัน', p, p-10);
+    })();
+  </script>
+</body>
+</html>
